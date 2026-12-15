@@ -62,8 +62,11 @@ def _brent(n):
         return 2
     c = 1
     while True:
-        y, r, q, g = 2, 1, 1, 1
-        m = 128
+        # Seed varies with c so a retry never retraces the same walk; the
+        # batch of 256 differences per gcd keeps gcd calls rare on the
+        # hardest semiprimes (two ~2^31 factors) without overshooting far.
+        y, r, q, g = 2 + c, 1, 1, 1
+        m = 256
         while g == 1:
             x = y
             for _ in range(r):
